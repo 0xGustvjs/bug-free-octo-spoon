@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arena Stats — Game Data</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-content">
+      <div class="logo">⚔️ ARENA<span>DATA</span></div>
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="player-tab">Jogadores</button>
+        <button class="tab-btn" data-tab="cards-tab">Cartas</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ABA 1: JOGADOR -->
+    <section id="player-tab" class="tab-content active">
+      <div class="search-box">
+        <input type="text" id="tag-input" placeholder="Digite a TAG do jogador (ex: #2PP ou 2PP)" />
+        <button id="search-btn">Buscar</button>
+      </div>
+      <div id="player-loading" class="status-msg hidden">Carregando dados da arena...</div>
+      <div id="player-error" class="status-msg error hidden"></div>
+      <div id="player-result" class="hidden"></div>
+    </section>
+
+    <!-- ABA 2: CARTAS -->
+    <section id="cards-tab" class="tab-content">
+      <div class="filters">
+        <input type="text" id="card-search" placeholder="Filtrar carta pelo nome..." />
+        <select id="rarity-filter">
+          <option value="all">Todas as Raridades</option>
+          <option value="common">Comum</option>
+          <option value="rare">Rara</option>
+          <option value="epic">Épica</option>
+          <option value="legendary">Lendária</option>
+          <option value="champion">Campeão</option>
+        </select>
+      </div>
+      <div id="cards-loading" class="status-msg hidden">Carregando catálogo de cartas...</div>
+      <div id="cards-grid" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

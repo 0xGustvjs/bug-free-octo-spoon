@@ -1,0 +1,92 @@
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-hover: #273549;
+  --border: #334155;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --win: #22c55e;
+  --loss: #ef4444;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+
+body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+.topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 0; margin-bottom: 24px; }
+.topbar-content { display: flex; justify-content: space-between; align-items: center; }
+.logo { font-weight: 800; font-size: 1.25rem; letter-spacing: 0.5px; }
+.logo span { color: var(--primary); }
+
+.tabs { display: flex; gap: 8px; }
+.tab-btn {
+  background: transparent; border: 1px solid var(--border); color: var(--muted);
+  padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600;
+}
+.tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.search-box, .filters { display: flex; gap: 10px; margin-bottom: 24px; }
+input, select {
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  padding: 12px 14px; border-radius: 8px; font-size: 1rem; flex: 1;
+}
+button#search-btn {
+  background: var(--primary); color: #fff; border: none; padding: 0 24px;
+  border-radius: 8px; font-weight: 600; cursor: pointer;
+}
+button#search-btn:hover { background: var(--primary-hover); }
+
+.hidden { display: none !important; }
+.status-msg { text-align: center; padding: 24px; color: var(--muted); }
+.status-msg.error { color: var(--loss); background: rgba(239,68,68,0.1); border-radius: 8px; }
+
+/* Perfil do Jogador */
+.player-header {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 20px; margin-bottom: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+}
+.player-title h1 { font-size: 1.6rem; }
+.player-tag { color: var(--muted); font-family: monospace; font-size: 0.95rem; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
+.stat-card { background: var(--surface); border: 1px solid var(--border); padding: 14px; border-radius: 10px; }
+.stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; }
+.stat-value { font-size: 1.3rem; font-weight: 700; margin-top: 4px; }
+
+/* Deck Atual */
+.section-title { font-size: 1.15rem; margin-bottom: 12px; color: var(--text); }
+.deck-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  background: var(--surface); padding: 16px; border-radius: 12px; border: 1px solid var(--border);
+  max-width: 520px; margin-bottom: 28px;
+}
+.deck-card { text-align: center; }
+.deck-card img { width: 100%; max-width: 90px; border-radius: 6px; }
+.deck-card span { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+/* Batalhas */
+.battle-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+.battle-item {
+  background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--muted);
+  border-radius: 10px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+.battle-item.win { border-left-color: var(--win); }
+.battle-item.loss { border-left-color: var(--loss); }
+.battle-score { font-size: 1.2rem; font-weight: 800; }
+
+/* Grid de Cartas */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; margin-bottom: 40px; }
+.card-item {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px; text-align: center; transition: transform 0.15s;
+}
+.card-item:hover { transform: translateY(-3px); border-color: var(--primary); }
+.card-item img { width: 85px; height: auto; }
+.card-name { font-weight: 600; font-size: 0.9rem; margin-top: 6px; }
+.card-meta { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
